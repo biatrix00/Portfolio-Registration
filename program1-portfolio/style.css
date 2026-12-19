@@ -869,24 +869,23 @@ body.print-preview-mode .site-footer {
 }
 
 .entry-list li {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   color: var(--muted);
-  padding-left: 1.35rem;
+  padding-left: 1.15rem;
   position: relative;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.45rem;
 }
 
 .entry-list li::before {
-  content: '├─';
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  content: '';
   position: absolute;
   left: 0;
-  color: var(--muted);
-}
-
-.entry-list li:last-child::before {
-  content: '└─';
+  top: 0.68em;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background-color: var(--accent);
+  opacity: 0.65;
 }
 
 /* Skill Tags & ASCII Meters */

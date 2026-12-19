@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Application &amp; Registration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrapper wide">
+    <div class="top-bar">
+      <span>PORTAL // INTAKE-2026</span>
+      <button id="themeToggle" class="theme-toggle" type="button">Dark</button>
+    </div>
+
+    <header class="form-header">
+      <span class="eyebrow">Application Portal / Academic Year 2026&ndash;27</span>
+      <h1>Student Registration Form</h1>
+      <p>Complete all required fields below to generate your formatted application dossier.</p>
+    </header>
+
+    <div class="ascii-strip-wrap" aria-label="Interactive ASCII Intake Strip">
+      <div class="ascii-strip-head">
+        <span>INTAKE TERMINAL // VTU-CSE-2026</span>
+        <span>MOVE CURSOR TO INTERACT</span>
+      </div>
+      <canvas id="asciiRegBanner"></canvas>
+    </div>
+
+    <div class="portal-split">
+      <form id="registrationForm" class="card" action="submit.php" method="POST" novalidate>
+      <div class="progress-strip">
+        <span>FORM TELEMETRY</span>
+        <span class="progress-meter" id="asciiProgress">[---------] 0/9 REQUIRED</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="field" id="field-fullname">
+          <label for="fullname">01 // Full Name *</label>
+          <input type="text" id="fullname" name="fullname" placeholder="e.g., Tharjun S">
+          <span class="error-msg">[ERR] Please enter your full name.</span>
+        </div>
+
+        <div class="field" id="field-usn">
+          <label for="usn">02 // USN / Roll Number *</label>
+          <input type="text" id="usn" name="usn" placeholder="e.g., 1BO24CS001">
+          <span class="error-msg">[ERR] USN or Roll Number is required.</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field" id="field-email">
+          <label for="email">03 // Email Address *</label>
+          <input type="email" id="email" name="email" placeholder="name@domain.com">
+          <span class="error-msg">[ERR] Enter a valid email address.</span>
+        </div>
+
+        <div class="field" id="field-phone">
+          <label for="phone">04 // Phone Number *</label>
+          <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number">
+          <span class="error-msg">[ERR] Enter a valid 10-digit phone number.</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field" id="field-dob">
+          <label for="dob">05 // Date of Birth *</label>
+          <input type="date" id="dob" name="dob">
+          <span class="error-msg">[ERR] Select your date of birth.</span>
+        </div>
+
+        <div class="field" id="field-department">
+          <label for="department">06 // Department *</label>
+          <select id="department" name="department">
+            <option value="">Select department</option>
+            <option value="Computer Science & Engineering">Computer Science &amp; Engineering</option>
+            <option value="Information Science & Engineering">Information Science &amp; Engineering</option>
+            <option value="Electronics & Communication">Electronics &amp; Communication</option>
+            <option value="Artificial Intelligence & ML">Artificial Intelligence &amp; ML</option>
+            <option value="Mechanical Engineering">Mechanical Engineering</option>
+          </select>
+          <span class="error-msg">[ERR] Please choose a department.</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field" id="field-semester">
+          <label for="semester">07 // Current Semester *</label>
+          <select id="semester" name="semester">
+            <option value="">Select semester</option>
+            <option value="1st Semester">1st Semester</option>
+            <option value="3rd Semester">3rd Semester</option>
+            <option value="5th Semester">5th Semester</option>
+            <option value="7th Semester">7th Semester</option>
+          </select>
+          <span class="error-msg">[ERR] Please select your semester.</span>
+        </div>
+
+        <div class="field" id="field-gender">
+          <label>08 // Gender *</label>
+          <div class="radio-row">
+            <label class="radio-label"><input type="radio" name="gender" value="Male"> Male</label>
+            <label class="radio-label"><input type="radio" name="gender" value="Female"> Female</label>
+            <label class="radio-label"><input type="radio" name="gender" value="Other"> Other</label>
+          </div>
+          <span class="error-msg">[ERR] Please select an option.</span>
+        </div>
+      </div>
+
+      <div class="field" id="field-skills">
+        <label for="skills">09 // Primary Technical Skills (Optional)</label>
+        <input type="text" id="skills" name="skills" placeholder="e.g., Rust, Python, HTML/CSS, Embedded Systems">
+      </div>
+
+      <div class="field" id="field-address">
+        <label for="address">10 // Residential Address *</label>
+        <textarea id="address" name="address" placeholder="Enter your complete address"></textarea>
+        <span class="error-msg">[ERR] Residential address cannot be empty.</span>
+      </div>
+
+      <div class="actions">
+        <button type="reset" class="btn-secondary" id="resetBtn">[ Clear Form ]</button>
+        <button type="submit" class="btn-primary">Submit Application -&gt;</button>
+      </div>
+    </form>
+
+      <!-- Live Badge Preview -->
+      <aside class="live-badge" aria-label="Live Dossier Badge Preview">
+        <div class="badge-head">
+          <span>LIVE DOSSIER PREVIEW</span>
+          <span>AY 2026&ndash;27</span>
+        </div>
+        <div id="badgeName" class="badge-name">Applicant Name</div>
+        <div id="badgeUsn" class="badge-usn">USN // PENDING</div>
+        <div class="badge-rows">
+          <div class="badge-row"><span>Department</span><span id="badgeDept">&mdash;</span></div>
+          <div class="badge-row"><span>Semester</span><span id="badgeSem">&mdash;</span></div>
+          <div class="badge-row"><span>Email</span><span id="badgeEmail">&mdash;</span></div>
+          <div class="badge-row"><span>Skills</span><span id="badgeSkills">&mdash;</span></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      // Theme sync with Program 1
+      const savedTheme = localStorage.getItem('editorial-theme') || 'light';
+      $('html').attr('data-theme', savedTheme);
+      $('#themeToggle').text(savedTheme === 'dark' ? 'Light' : 'Dark');
+
+      $('#themeToggle').on('click', function () {
+        const current = $('html').attr('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        $('html').attr('data-theme', next);
+        localStorage.setItem('editorial-theme', next);
+        $(this).text(next === 'dark' ? 'Light' : 'Dark');
+      });
+
+      // Live ASCII completion meter
+      function updateProgress() {
+        let count = 0;
+        if ($('#fullname').val().trim().length >= 2) count++;
+        if ($('#usn').val().trim().length >= 3) count++;
+        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#email').val().trim())) count++;
+        if (/^[0-9]{10}$/.test($('#phone').val().trim())) count++;
+        if ($('#dob').val()) count++;
+        if ($('#department').val()) count++;
+        if ($('#semester').val()) count++;
+        if ($('input[name="gender"]:checked').val()) count++;
+        if ($('#address').val().trim().length >= 5) count++;
+
+        const bar = '#'.repeat(count) + '-'.repeat(9 - count);
+        $('#asciiProgress').text(`[${bar}] ${count}/9 REQUIRED`);
+
+        // Update Live Badge Preview
+        $('#badgeName').text($('#fullname').val().trim() || 'Applicant Name');
+        $('#badgeUsn').text(($('#usn').val().trim() || 'USN // PENDING').toUpperCase());
+        $('#badgeDept').text($('#department').val() || '—');
+        $('#badgeSem').text($('#semester').val() || '—');
+        $('#badgeEmail').text($('#email').val().trim() || '—');
+        $('#badgeSkills').text($('#skills').val().trim() || '—');
+      }
+
+      // Interactive ASCII Intake Strip
+      const regCanvas = document.getElementById('asciiRegBanner');
+      if (regCanvas) {
+        const ctx = regCanvas.getContext('2d');
+        const chars = [' ', '.', ':', '-', '=', '+', '*', '#', '%', '@'];
+        const colors = ['#1D4ED8', '#EAB308', '#DC2626', '#10B981'];
+        const cellW = 10, cellH = 14;
+        let w = 0, h = 0, cols = 0, rows = 0, t = 0;
+        const ptr = { x: -999, y: -999, active: false };
+
+        function resizeReg() {
+          const rect = regCanvas.parentElement.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = rect.width;
+          h = 110;
+          regCanvas.width = Math.floor(w * dpr);
+          regCanvas.height = Math.floor(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          cols = Math.ceil(w / cellW);
+          rows = Math.ceil(h / cellH);
+        }
+        resizeReg();
+        $(window).on('resize', resizeReg);
+
+        $(regCanvas).on('mousemove', function (e) {
+          const r = regCanvas.getBoundingClientRect();
+          ptr.x = e.clientX - r.left;
+          ptr.y = e.clientY - r.top;
+          ptr.active = true;
+        }).on('mouseleave', function () { ptr.active = false; });
+
+        function drawReg() {
+          t += 0.03;
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          ctx.clearRect(0, 0, w, h);
+          ctx.font = '500 12px "JetBrains Mono", monospace';
+          ctx.textBaseline = 'middle';
+          ctx.textAlign = 'center';
+
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const px = c * cellW + cellW * 0.5;
+              const py = r * cellH + cellH * 0.5;
+              let energy = (Math.sin(c * 0.1 + t) * Math.cos(r * 0.22 - t) + 1) * 0.45;
+              let boost = 0;
+              if (ptr.active) {
+                const dist = Math.hypot(px - ptr.x, py - ptr.y);
+                if (dist < 110) {
+                  boost = 1 - dist / 110;
+                  energy += boost * 0.7;
+                }
+              }
+              energy = Math.max(0, Math.min(1, energy));
+              const ch = chars[Math.floor(energy * (chars.length - 1))];
+              if (ch === ' ') continue;
+              if (boost > 0.22 || energy > 0.68) {
+                ctx.fillStyle = colors[(c + r) % colors.length];
+              } else {
+                ctx.fillStyle = isDark ? 'rgba(242,240,234,0.3)' : 'rgba(20,20,19,0.25)';
+              }
+              ctx.fillText(ch, px, py);
+            }
+          }
+          requestAnimationFrame(drawReg);
+        }
+        requestAnimationFrame(drawReg);
+      }
+
+      // Remove error state dynamically as the user types or changes values
+      $('input, select, textarea').on('input change', function () {
+        $(this).closest('.field').removeClass('has-error');
+        updateProgress();
+      });
+
+      $('#resetBtn').on('click', function () {
+        $('.field').removeClass('has-error');
+        setTimeout(updateProgress, 10);
+      });
+
+      // Client-side validation with jQuery before PHP POST submission
+      $('#registrationForm').on('submit', function (e) {
+        let isValid = true;
+        $('.field').removeClass('has-error');
+
+        const fullname = $('#fullname').val().trim();
+        const usn = $('#usn').val().trim();
+        const email = $('#email').val().trim();
+        const phone = $('#phone').val().trim();
+        const dob = $('#dob').val();
+        const department = $('#department').val();
+        const semester = $('#semester').val();
+        const gender = $('input[name="gender"]:checked').val();
+        const address = $('#address').val().trim();
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const phonePattern = /^[0-9]{10}$/;
+
+        if (fullname.length < 2) { $('#field-fullname').addClass('has-error'); isValid = false; }
+        if (usn.length < 3)      { $('#field-usn').addClass('has-error'); isValid = false; }
+        if (!emailPattern.test(email)) { $('#field-email').addClass('has-error'); isValid = false; }
+        if (!phonePattern.test(phone)) { $('#field-phone').addClass('has-error'); isValid = false; }
+        if (!dob)                { $('#field-dob').addClass('has-error'); isValid = false; }
+        if (!department)         { $('#field-department').addClass('has-error'); isValid = false; }
+        if (!semester)           { $('#field-semester').addClass('has-error'); isValid = false; }
+        if (!gender)             { $('#field-gender').addClass('has-error'); isValid = false; }
+        if (address.length < 5)  { $('#field-address').addClass('has-error'); isValid = false; }
+
+        if (!isValid) {
+          e.preventDefault();
+          $('html, body').animate({
+            scrollTop: $('.has-error').first().offset().top - 40
+          }, 300);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

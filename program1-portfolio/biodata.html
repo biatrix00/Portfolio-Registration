@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bio-Data — Tharjun S</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">Tharjun S / 2026</a>
+      <nav class="nav-links">
+        <a href="index.html">Index</a>
+        <a href="resume.html">Resume</a>
+        <a href="biodata.html" class="active">Bio-Data</a>
+        <button id="themeToggle" class="theme-toggle" type="button">Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="action-bar reveal">
+      <span class="doc-code">REF // BD-2026-TS</span>
+      <button id="printDoc" class="btn-outline" type="button">Print / Save PDF</button>
+    </div>
+
+    <section class="biodata-hero reveal">
+      <div>
+        <span class="eyebrow">02 / Personal Particulars</span>
+        <h1>Bio-Data</h1>
+        <p class="lead">
+          Formal personal dossier for academic and professional records.
+          Bengaluru, Karnataka &middot; 12.9716&deg; N, 77.5946&deg; E.
+        </p>
+      </div>
+      <div class="globe-card" aria-label="Interactive 3D Halftone Globe">
+        <canvas id="biodataGlobe"></canvas>
+        <div class="globe-caption">
+          <span>BLR // 12.97&deg;N, 77.59&deg;E</span>
+          <button type="button" id="focusBlrBtn" class="globe-focus-btn">Focus BLR</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-row reveal">
+      <div class="section-label">
+        Identity
+        <span>01</span>
+      </div>
+      <div>
+        <table class="biodata-table">
+          <tr>
+            <th>Full Name</th>
+            <td>Tharjun S</td>
+          </tr>
+          <tr>
+            <th>Date of Birth</th>
+            <td>[DD Month YYYY]</td>
+          </tr>
+          <tr>
+            <th>Gender</th>
+            <td>Male</td>
+          </tr>
+          <tr>
+            <th>Nationality</th>
+            <td>Indian</td>
+          </tr>
+          <tr>
+            <th>Father's Name</th>
+            <td>[Father's Full Name]</td>
+          </tr>
+          <tr>
+            <th>Languages Known</th>
+            <td>English, Kannada</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-row reveal">
+      <div class="section-label">
+        Contact &amp; Residence
+        <span>02</span>
+      </div>
+      <div>
+        <table class="biodata-table">
+          <tr>
+            <th>Current Address</th>
+            <td>[Door No, Street, Area], Bengaluru, Karnataka &ndash; [PIN Code]</td>
+          </tr>
+          <tr>
+            <th>Phone</th>
+            <td><button type="button" class="copy-inline" data-copy="+91 91130 67213">+91 91130 67213</button><span class="copy-toast">Copied</span></td>
+          </tr>
+          <tr>
+            <th>Email</th>
+            <td><button type="button" class="copy-inline" data-copy="tharjun00@gmail.com">tharjun00@gmail.com</button><span class="copy-toast">Copied</span></td>
+          </tr>
+          <tr>
+            <th>GitHub / LinkedIn</th>
+            <td>github.com/biatrix00 &middot; linkedin.com/in/tharjun-s</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-row reveal">
+      <div class="section-label">
+        Academic &amp; Interests
+        <span>03</span>
+      </div>
+      <div>
+        <table class="biodata-table">
+          <tr>
+            <th>Undergraduate</th>
+            <td>B.Tech in Computer Science &amp; Engineering (2024&ndash;2028) &mdash; Brindavan College of Engineering, Bengaluru (VTU, GPA: 8.0)</td>
+          </tr>
+          <tr>
+            <th>Pre-University</th>
+            <td>PCMB (2022&ndash;2024) &mdash; Bunts Sangha's RNS Vidyanikethan, Bengaluru</td>
+          </tr>
+          <tr>
+            <th>Schooling</th>
+            <td>Primary &amp; Secondary Education (2010&ndash;2021) &mdash; Goodwill English High School, Bengaluru</td>
+          </tr>
+          <tr>
+            <th>Fields of Interest</th>
+            <td>Machine Learning, LLMs &amp; SLMs, Edge Inference, Rust, Autonomous Sensor Fusion, Offline Mesh Networking, Applied Cryptography, Self-Hosted Infrastructure</td>
+          </tr>
+          <tr>
+            <th>Hobbies</th>
+            <td>Writing, Building Servers from Old Phones, Sketching</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="declaration-box reveal">
+      <div class="declaration-text">
+        <span class="eyebrow">Declaration</span>
+        I hereby declare that the particulars furnished above are true and accurate to the best of my knowledge and belief.
+      </div>
+      <div id="signatureTrigger" class="signature-block" title="Click to replay ink signature">
+        <span id="signatureName" class="signature-name">Tharjun S</span>
+        <div>Place: Bengaluru</div>
+        <div>Date: December 2026</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 Tharjun S &mdash; Formal Bio-Data
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

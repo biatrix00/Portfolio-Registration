@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tharjun S — Dossier</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Minimalist Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-top">
+        <span>THARJUN S // DOSSIER</span>
+        <span id="preloaderStatus">INITIALIZING</span>
+      </div>
+      <div class="preloader-counter">
+        <span id="preloaderPercent">000</span><span class="preloader-unit">%</span>
+      </div>
+      <div class="preloader-line">
+        <div id="preloaderFill" class="preloader-fill"></div>
+      </div>
+      <div id="preloaderGlyphs" class="preloader-glyphs">· · · · · · · · · · · ·</div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">Tharjun S / 2026</a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Index</a>
+        <a href="resume.html">Resume</a>
+        <a href="biodata.html">Bio-Data</a>
+        <button id="themeToggle" class="theme-toggle" type="button">Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="editorial-hero-top reveal">
+      <div>
+        <span class="eyebrow">00 / Personal Dossier — Bengaluru, India</span>
+        <h1 class="display-title">CRAFT,<br><em>ENGINEERED.</em></h1>
+      </div>
+
+      <div class="hero-pillars">
+        <div class="pillar-item">
+          <strong>01 / Systems</strong>
+          Rust, C#/.NET, Linux homelabs &amp; low-level architecture.
+        </div>
+        <div class="pillar-item">
+          <strong>02 / Embedded</strong>
+          ESP32, Arduino, EEG BCI &amp; Web Serial telemetry.
+        </div>
+        <div class="pillar-item">
+          <strong>03 / Intelligence</strong>
+          Machine learning, SLMs &amp; real-time signal pipelines.
+        </div>
+        <div class="pillar-item">
+          <strong>04 / Interfaces</strong>
+          Minimalist Swiss-editorial web &amp; kinetic typography.
+        </div>
+      </div>
+    </section>
+
+    <section class="ascii-stage reveal" aria-label="Interactive ASCII Wave Field">
+      <div class="ascii-stage-bar">
+        <span>FIG 00 // KINETIC ASCII FIELD — MOVE CURSOR OR CLICK TO PULSE</span>
+        <div class="ascii-controls">
+          <button type="button" class="chip-btn active" data-palette="studio">Studio Color</button>
+          <button type="button" class="chip-btn" data-palette="mono">Mono Ink</button>
+          <button type="button" class="chip-btn" id="pulseBtn">Pulse</button>
+        </div>
+      </div>
+      <div class="ascii-canvas-wrap">
+        <canvas id="asciiField"></canvas>
+      </div>
+      <div class="ascii-stage-foot">
+        <span id="cursorReadout">CURSOR: [ --- , --- ]</span>
+        <span>GLYPHS: . : - = + * # % @</span>
+      </div>
+    </section>
+
+    <section class="lead-row reveal">
+      <p class="lead">
+        Computer Science &amp; Engineering undergraduate (VTU) building resilient hardware-software
+        systems, IEEE technical ecosystems, and considered digital interfaces.
+      </p>
+    </section>
+
+    <section class="apple-window reveal" aria-label="Dossier Quick Switcher">
+      <div class="apple-titlebar">
+        <div class="traffic-lights">
+          <span class="tl-dot tl-red"></span>
+          <span class="tl-dot tl-yellow"></span>
+          <span class="tl-dot tl-green"></span>
+          <span class="apple-path">~/dossier</span>
+        </div>
+
+        <div class="apple-tabs" role="tablist" aria-label="Dossier Documents">
+          <button type="button" class="apple-tab-btn active" data-pane="pane-resume" role="tab" aria-selected="true">01 &middot; CV.DOC</button>
+          <button type="button" class="apple-tab-btn" data-pane="pane-biodata" role="tab" aria-selected="false">02 &middot; BD.DOC</button>
+        </div>
+
+        <div class="apple-status">READY &middot; 100%</div>
+      </div>
+
+      <!-- Tab 1: Resume -->
+      <div id="pane-resume" class="apple-pane active" role="tabpanel">
+        <div>
+          <span class="pane-index">01 / Professional &mdash; CV.DOC</span>
+          <h2 class="pane-title">Curriculum Vitae &amp; Resume</h2>
+          <p class="pane-desc">
+            Academic credentials, IEEE Student Branch leadership, engineering builds,
+            and full technical stack formatted for print or web review.
+          </p>
+          <a href="resume.html" class="pane-cta magnetic-btn">Open Full Resume &rarr;</a>
+        </div>
+        <div class="pane-visual-card">
+          <canvas id="cvPreviewCanvas" class="pane-canvas"></canvas>
+          <div class="pane-visual-label">
+            <span>DOCUMENT // 01</span>
+            <span>CV.DOC</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Bio-Data -->
+      <div id="pane-biodata" class="apple-pane" role="tabpanel">
+        <div>
+          <span class="pane-index">02 / Personal &mdash; BD.DOC</span>
+          <h2 class="pane-title">Formal Bio-Data</h2>
+          <p class="pane-desc">
+            Personal particulars, educational background, languages known, technical
+            interests, hobbies, and signed formal declaration.
+          </p>
+          <a href="biodata.html" class="pane-cta magnetic-btn">Open Full Bio-Data &rarr;</a>
+        </div>
+        <div class="pane-visual-card">
+          <canvas id="bdPreviewCanvas" class="pane-canvas"></canvas>
+          <div class="pane-visual-label">
+            <span>DOCUMENT // 02</span>
+            <span>BD.DOC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 Tharjun S &mdash; Hosted Static Web Architecture
+    <span class="kbd-hint">Keys: [T] Theme &middot; [1][2][3] Pages</span>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

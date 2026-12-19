@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume — Tharjun S</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">Tharjun S / 2026</a>
+      <nav class="nav-links">
+        <a href="index.html">Index</a>
+        <a href="resume.html" class="active">Resume</a>
+        <a href="biodata.html">Bio-Data</a>
+        <button id="themeToggle" class="theme-toggle" type="button">Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="action-bar reveal">
+      <span class="doc-code">REF // CV-2026-TS</span>
+      <div class="action-group">
+        <button id="printPreviewBtn" class="btn-outline" type="button">Print Preview</button>
+        <button id="printDoc" class="btn-outline magnetic-btn" type="button">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <section class="doc-header reveal">
+      <div>
+        <span class="eyebrow">01 / Curriculum Vitae</span>
+        <h1>Tharjun S</h1>
+      </div>
+      <div class="doc-meta">
+        <div>Bengaluru, India &middot; <button type="button" class="copy-inline" data-copy="+91 91130 67213">+91 91130 67213</button><span class="copy-toast">Copied</span></div>
+        <div><button type="button" class="copy-inline" data-copy="tharjun00@gmail.com">tharjun00@gmail.com</button><span class="copy-toast">Copied</span></div>
+        <div>github.com/biatrix00 &middot; linkedin.com/in/tharjun-s</div>
+      </div>
+    </section>
+
+    <nav class="spy-rail reveal" aria-label="Resume Section Quick Jump">
+      <a href="#education" class="spy-link active">01 Education</a>
+      <a href="#experience" class="spy-link">02 Experience</a>
+      <a href="#projects" class="spy-link">03 Projects</a>
+      <a href="#skills" class="spy-link">04 Skills</a>
+      <a href="#interests" class="spy-link">05 Interests</a>
+    </nav>
+
+    <section id="education" class="section-row reveal">
+      <div class="section-label">
+        Education
+        <span>01</span>
+      </div>
+      <div>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">B.Tech in Computer Science and Engineering (VTU)</span>
+            <span class="entry-date">2024 &mdash; 2028</span>
+          </div>
+          <div class="entry-org">Brindavan College of Engineering, Bengaluru &middot; GPA: 8.0</div>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Pre-University (PCMB)</span>
+            <span class="entry-date">2022 &mdash; 2024</span>
+          </div>
+          <div class="entry-org">Bunts Sangha's RNS Vidyanikethan, Bengaluru</div>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Primary &amp; Secondary Education (1st &ndash; 10th)</span>
+            <span class="entry-date">2010 &mdash; 2021</span>
+          </div>
+          <div class="entry-org">Goodwill English High School, Bengaluru</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section-row reveal">
+      <div class="section-label">
+        Experience &amp; Leadership
+        <span>02</span>
+      </div>
+      <div>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Vice Chair (Previously Tech Head &amp; Webmaster)</span>
+            <span class="entry-date">IEEE Student Branch</span>
+          </div>
+          <div class="entry-org">Brindavan College of Engineering, Bengaluru</div>
+          <ul class="entry-list">
+            <li>Built the zero-cost INNOVATRIUM '26 website (~2,000 total visits, ~100 daily visits) and a Google Apps Script pipeline issuing automated QR check-in tickets and bulk participant certificates.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Software &amp; Automation</span>
+            <span class="entry-date">Newgen Lifts India Pvt. Ltd.</span>
+          </div>
+          <ul class="entry-list">
+            <li>Built a Flask and Playwright web app backed by a JSON product library to automate branded PDF quotation generation.</li>
+            <li>Implemented a Google Sheets and Apps Script follow-up tracker (for a small equipment business) with automated Gmail reminders, contact lookup, and status tracking.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Workforce Data Systems</span>
+            <span class="entry-date">Aug 2025 &mdash; Present</span>
+          </div>
+          <div class="entry-org">Mahalakshmi Garments</div>
+          <ul class="entry-list">
+            <li>Modeled a per-part piece-rate pay structure across garment styles (shirts, pants, and others), replacing manual calculations for ~50 workers with a three-field entry (worker name, garment part, quantity) that computes monthly salaries automatically.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Operations &amp; Online Sales</span>
+            <span class="entry-date">~3 Years, During School</span>
+          </div>
+          <div class="entry-org">SKD Lifestyle</div>
+          <ul class="entry-list">
+            <li>Managed inventory records, online storefront presence, and marketplace operations across Flipkart, Amazon, and Myntra.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section-row reveal">
+      <div class="section-label">
+        Technical Projects
+        <span>03</span>
+      </div>
+      <div>
+        <div class="filter-pills" role="group" aria-label="Filter Technical Projects">
+          <button type="button" class="filter-pill active" data-filter="all">All (7)</button>
+          <button type="button" class="filter-pill" data-filter="systems">Systems</button>
+          <button type="button" class="filter-pill" data-filter="ai">AI / Agents</button>
+          <button type="button" class="filter-pill" data-filter="web">Web</button>
+        </div>
+
+        <div class="entry project-entry" data-category="systems">
+          <div class="entry-head">
+            <span class="entry-title">Trust-Edge: Sensor-Trust Safety Layer for Rovers</span>
+            <span class="entry-date">Python / React / TypeScript</span>
+          </div>
+          <ul class="entry-list">
+            <li>Modeled a rule-based sensor-plausibility engine (~10 evaluations/sec) cross-checking ultrasonic and dual IR readings to map trust scores to four safety states (Nominal, Degraded, Limp-Home, Safe-Stop).</li>
+            <li>Simulated blindspots, false obstacles, jitter, and frozen readings via a software-in-the-loop (SIL) test suite and React cockpit dashboard.</li>
+          </ul>
+        </div>
+
+        <div class="entry project-entry" data-category="systems">
+          <div class="entry-head">
+            <span class="entry-title">BLR Offline Communication Network</span>
+            <span class="entry-date">Android APIs / BLE / Bouncy Castle</span>
+          </div>
+          <ul class="entry-list">
+            <li>Implemented an internet-free encrypted messaging system for outages using plain Android APIs and Bouncy Castle over a hub-and-leaf BLE topology (MTU 247).</li>
+            <li>Tested bidirectional messaging across physical hardware (Nothing Phone (2a) hub and Samsung Note 3 Neo leaf), verifying live encryption including screen-off states.</li>
+          </ul>
+        </div>
+
+        <div class="entry project-entry" data-category="ai">
+          <div class="entry-head">
+            <span class="entry-title">Vizzy: VTU Student Assistant Bot</span>
+            <span class="entry-date">Python / Telegram / Gemini / SQLite</span>
+          </div>
+          <ul class="entry-list">
+            <li>Engineered a consent-based Telegram bot with USN parsing, SHA-256 hashed user IDs, a data-deletion command, and local SQLite storage.</li>
+            <li>Automated scraping and deduplication of VTU circulars and integrated context-grounded Gemini Q&amp;A behind response caching and a rate-limited request queue.</li>
+          </ul>
+        </div>
+
+        <div class="entry project-entry" data-category="ai">
+          <div class="entry-head">
+            <span class="entry-title">Support Triage: AI Agent Training Environment</span>
+            <span class="entry-date">AI Evaluation</span>
+          </div>
+          <ul class="entry-list">
+            <li>Constructed a task-scoring environment spanning billing inquiries, enterprise escalations, and disguised security incidents returning structured feedback per decision.</li>
+          </ul>
+        </div>
+
+        <div class="entry project-entry" data-category="ai">
+          <div class="entry-head">
+            <span class="entry-title">RealityPatch: Multi-Agent Fact-Checking</span>
+            <span class="entry-date">Multi-Agent Pipeline</span>
+          </div>
+          <ul class="entry-list">
+            <li>Architected a multi-agent evaluation pipeline that decomposes claims or media into checkable components and synthesizes explainable credibility assessments.</li>
+          </ul>
+        </div>
+
+        <div class="entry project-entry" data-category="web">
+          <div class="entry-head">
+            <span class="entry-title">Campus Pulse: Campus Events Hub</span>
+            <span class="entry-date">React / Vite / TypeScript / Vercel</span>
+          </div>
+          <ul class="entry-list">
+            <li>Developed a single-QR, mobile-first hub consolidating notices and events across PUC, UG, PG, and MBA streams with Google Calendar/.ics export; presented to the Dean and college IT team.</li>
+          </ul>
+        </div>
+
+        <div class="entry project-entry" data-category="web">
+          <div class="entry-head">
+            <span class="entry-title">ELARON: Official Game Website</span>
+            <span class="entry-date">React / Vite / TypeScript / Vercel</span>
+          </div>
+          <ul class="entry-list">
+            <li>Implemented and deployed the official website (elaron-website.vercel.app) for a Web3 blockchain game featuring a custom 32-bit pixel-art visual interface.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section-row reveal">
+      <div class="section-label">
+        Technical Skills
+        <span>04</span>
+      </div>
+      <div>
+        <div class="entry">
+          <div class="entry-title">Languages</div>
+          <div class="tag-group">
+            <span class="tag">Python</span>
+            <span class="tag">C++</span>
+            <span class="tag">C</span>
+            <span class="tag">Java</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-title">Web &amp; Automation</div>
+          <div class="tag-group">
+            <span class="tag">React</span>
+            <span class="tag">Next.js</span>
+            <span class="tag">Vite</span>
+            <span class="tag">Flask</span>
+            <span class="tag">Playwright</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">Google Apps Script</span>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-title">AI, Data &amp; Systems</div>
+          <div class="tag-group">
+            <span class="tag">Gemini API</span>
+            <span class="tag">Multi-Agent Design</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">BeautifulSoup</span>
+            <span class="tag">Android Framework APIs</span>
+            <span class="tag">Bluetooth LE</span>
+            <span class="tag">Bouncy Castle</span>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-title">Tools &amp; Design</div>
+          <div class="tag-group">
+            <span class="tag">ADB</span>
+            <span class="tag">Arduino / ESP32</span>
+            <span class="tag">Web Serial API</span>
+            <span class="tag">Git</span>
+            <span class="tag">WSL / Kali Linux</span>
+            <span class="tag">Blender</span>
+            <span class="tag">Photoshop</span>
+            <span class="tag">Illustrator</span>
+            <span class="tag">Lightroom</span>
+            <span class="tag">CorelDRAW</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests" class="section-row reveal">
+      <div class="section-label">
+        Fields of Interest
+        <span>05</span>
+      </div>
+      <div>
+        <p class="entry-org" style="margin-bottom: 0;">
+          Machine Learning (ML), Large &amp; Small Language Models (LLMs &amp; SLMs), Edge/On-Device Inference &amp; Model Quantization,
+          Multi-Agent Systems &amp; Automated Evaluation, Systems Programming (Rust), Fault-Tolerant Autonomous Systems &amp; Sensor Fusion,
+          Delay-Tolerant &amp; Offline Mesh Networking, Applied Cryptography, and Self-Hosted Infrastructure.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 Tharjun S &mdash; Resume Document
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

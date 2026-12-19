@@ -29,9 +29,22 @@
 
     <div class="portal-split">
       <form id="registrationForm" class="card" action="submit.php" method="POST" novalidate>
-      <div class="progress-strip">
-        <span>FORM TELEMETRY</span>
-        <span class="progress-meter" id="asciiProgress">[---------] 0/9 REQUIRED</span>
+      <div class="progress-header" aria-label="Form Completion Progress">
+        <div class="progress-meta">
+          <span>Application Progress</span>
+          <span id="progressCount" class="progress-count">0 / 9 Completed</span>
+        </div>
+        <div id="progressSegments" class="progress-segments">
+          <span class="progress-pip"></span>
+          <span class="progress-pip"></span>
+          <span class="progress-pip"></span>
+          <span class="progress-pip"></span>
+          <span class="progress-pip"></span>
+          <span class="progress-pip"></span>
+          <span class="progress-pip"></span>
+          <span class="progress-pip"></span>
+          <span class="progress-pip"></span>
+        </div>
       </div>
 
       <div class="grid-2">
@@ -171,8 +184,16 @@
         if ($('input[name="gender"]:checked').val()) count++;
         if ($('#address').val().trim().length >= 5) count++;
 
-        const bar = '#'.repeat(count) + '-'.repeat(9 - count);
-        $('#asciiProgress').text(`[${bar}] ${count}/9 REQUIRED`);
+        // Update Segmented Progress Bar
+        const $pips = $('#progressSegments .progress-pip');
+        $pips.removeClass('filled');
+        $pips.slice(0, count).addClass('filled');
+
+        const isComplete = count === 9;
+        $('#progressSegments').toggleClass('complete', isComplete);
+        $('#progressCount')
+          .toggleClass('complete', isComplete)
+          .text(isComplete ? '9 / 9 — Ready to Submit' : `${count} / 9 Completed`);
 
         // Update Live Badge Preview
         $('#badgeName').text($('#fullname').val().trim() || 'Applicant Name');

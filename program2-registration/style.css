@@ -258,24 +258,53 @@ body {
   height: 110px;
 }
 
-.progress-strip {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--border);
-  background-color: var(--bg);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.05em;
+.progress-header {
   margin-bottom: 2rem;
-  gap: 1rem;
-  flex-wrap: wrap;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
 }
 
-.progress-meter {
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.65rem;
+}
+
+.progress-count {
   color: var(--ink);
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-count.complete {
+  color: var(--success);
+}
+
+.progress-segments {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 0.35rem;
+}
+
+.progress-pip {
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--border);
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.progress-pip.filled {
+  background-color: var(--accent);
+}
+
+.progress-segments.complete .progress-pip.filled {
+  background-color: var(--success);
 }
 
 /* Form Card */
